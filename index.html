@@ -3,54 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#063b2e">
+<meta name="theme-color" content="#d9bd8d">
 <title>Ramadan Mubarak 1448 | Ghulam Mujtaba Mughal</title>
 <style>
-:root{--bg:#031f19;--green:#064332;--green2:#0b5a43;--gold:#e8c875;--cream:#fff9e9;--muted:#d8d1bd;--line:#c9a94d55}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#0b503b 0,#031f19 55%);color:var(--cream);font-family:Georgia,"Times New Roman",serif}
-header{position:sticky;top:0;z-index:9;background:#031f19ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.nav{max-width:1100px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{color:var(--gold);font-size:14px;letter-spacing:.12em}
-nav{display:flex;gap:5px;overflow:auto}nav button{white-space:nowrap;border:1px solid transparent;background:none;color:var(--cream);padding:9px 11px;border-radius:20px;cursor:pointer}nav button.active,nav button:hover{border-color:var(--gold);color:var(--gold)}
-main{max-width:1100px;margin:auto;padding:20px 15px 42px}.page{display:none;min-height:70vh;animation:fade .35s}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.hero{min-height:76vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:35px 18px;background:linear-gradient(145deg,#0b6047dd,#03251ddd),radial-gradient(circle at center,#27775a,#03251d)}
-.hero:before,.hero:after{content:"۞";position:absolute;color:#e8c87522;font-size:230px;line-height:1}.hero:before{top:-65px;left:-55px}.hero:after{bottom:-80px;right:-45px}
-.heroContent{position:relative;z-index:1}.crescent{font-size:76px;color:var(--gold);text-shadow:0 0 28px #e8c87577}.eyebrow{font:12px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-h1{font-size:clamp(42px,9vw,78px);line-height:1.02;color:var(--gold);margin:12px 0}h2{font-size:clamp(29px,5vw,43px);color:var(--gold);margin:8px 0 18px}h3{color:var(--gold);margin-top:0}p{color:var(--muted);line-height:1.75;font-size:16px}.hero p{max-width:650px;margin:14px auto 22px}
-.btn{display:inline-block;border:1px solid var(--gold);border-radius:28px;padding:12px 19px;background:var(--gold);color:#15392c;font-weight:bold;text-decoration:none;cursor:pointer;margin:4px}.btn.alt{background:transparent;color:var(--gold)}
-.panel{background:linear-gradient(145deg,#0b503bdd,#042b22);border:1px solid var(--line);border-radius:22px;padding:clamp(19px,4vw,32px);margin:17px 0}.center{text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.tile{padding:19px;border:1px solid var(--line);border-radius:17px;background:#ffffff08}.tile .symbol{font-size:29px}.arabic{font-size:27px;line-height:1.9;color:var(--gold);direction:rtl;text-align:center}.muted{color:var(--muted)}.small{font:12px Arial,sans-serif;color:#c7bea7;line-height:1.6}
-select,input{background:#062f25;color:var(--cream);border:1px solid #c9a94d88;border-radius:11px;padding:11px;font-size:15px;max-width:100%}label{display:block;color:var(--gold);margin:10px 0 6px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat{background:#063c2e;border:1px solid var(--line);border-radius:16px;padding:17px}.stat b{display:block;color:var(--gold);font-size:clamp(24px,5vw,34px);margin-top:6px}
-table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:center;padding:12px 9px;border-bottom:1px solid #c9a94d33}th{color:var(--gold);font-size:13px}td{color:var(--muted);font-size:14px}.tableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:15px;margin-top:15px}.today{background:#d9b95522}.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 9px;color:var(--gold);font:11px Arial,sans-serif}
-footer{text-align:center;border-top:1px solid var(--line);padding:23px 12px;color:var(--gold);font:13px Arial,sans-serif;letter-spacing:.04em}
-@media(max-width:620px){.nav{align-items:flex-start;flex-direction:column}.nav nav{width:100%;padding-bottom:2px}.hero{min-height:72vh}.stats{grid-template-columns:1fr 1fr}}
+:root{
+  --cream:#f4ead5;--paper:#ead9b8;--sand:#d8bd91;--gold:#c49a3a;
+  --deepgold:#805b18;--navy:#102d56;--ink:#173d31;--muted:#5d624e;
+  --line:#b88a43;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(135deg,#f4ead5,#fbf5e9 48%,#e2cfaa);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button{font-family:inherit}
+#intro{
+ position:fixed;inset:0;z-index:1000;overflow:hidden;display:grid;place-items:center;
+ background:
+ radial-gradient(circle at 50% 42%,#fff5dc 0%,#ead3a9 42%,#c8a675 100%);
+ transition:opacity .95s ease,visibility .95s ease;
+}
+#intro:before,#intro:after{
+ content:"";position:absolute;width:250px;height:250px;border:1px solid #b98a3b33;
+ border-radius:50%;box-shadow:0 0 0 22px #b98a3b0d,0 0 0 45px #b98a3b0a;
+}
+#intro:after{width:380px;height:380px}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.urdu-welcome{position:relative;z-index:5;text-align:center;width:min(94%,560px);padding:24px 12px}
+.urdu-calligraphy{font-size:clamp(43px,10vw,68px);font-weight:bold;color:#865710;
+ text-shadow:0 2px 0 #f8e7bf,0 5px 12px #6d481c33;line-height:1.5}
+.urdu-line{font-size:clamp(16px,4vw,21px);color:#234a3b;margin:0 0 5px;line-height:1.9}
+.welcome-caption{font-size:19px;color:#176044;margin:9px 0 15px}
+.welcome-lantern{position:relative;width:190px;height:270px;margin:0 auto 7px;filter:drop-shadow(0 13px 10px #60401755);animation:lanternFloat 3.5s ease-in-out infinite alternate;transform-origin:top center}
+.lantern-wire{position:absolute;top:-38px;left:50%;height:55px;border-left:3px solid #95671c}
+.lantern-top{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:74px;height:23px;
+ background:linear-gradient(90deg,#176044,#f4d77e,#946018);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.lantern-crown{position:absolute;top:32px;left:50%;transform:translateX(-50%);width:112px;height:25px;
+ background:linear-gradient(90deg,#176044,#f3d47c,#17345b,#f3d47c,#176044);
+ clip-path:polygon(0 0,100% 0,85% 100%,15% 100%)}
+.lantern-window{position:absolute;top:53px;left:50%;transform:translateX(-50%);width:132px;height:153px;
+ border:7px ridge #b27d25;border-radius:24px 24px 31px 31px;
+ background:linear-gradient(90deg,#176044,#f5d77e 16%,#fff0c3 50%,#e5bd64 83%,#176044);
+ box-shadow:inset 0 0 0 4px #f4d88c,inset 0 0 35px #fff4c8,0 0 30px #ffdf8a99;
+ overflow:hidden;transition:box-shadow .7s ease}
+.lantern-inner-glow{position:absolute;inset:8px;border-radius:15px;background:radial-gradient(circle,#fff9d9 0,#f5d88d88 48%,transparent 75%);opacity:.8}
+.lantern-mini-moon{position:absolute;top:17px;left:0;right:0;text-align:center;color:#17345b;font-size:39px;text-shadow:0 0 10px #fff}
+.lantern-mini-text{position:absolute;top:70px;left:0;right:0;color:#82520f;font-size:20px;font-weight:bold;text-shadow:0 1px #fff5d6}
+.lantern-door{position:absolute;top:0;bottom:0;width:50%;z-index:3;background:linear-gradient(90deg,#176044,#d6a844 45%,#f1d17c 53%,#80500e);border:2px solid #f1d27b;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.door-left{left:0;transform-origin:left center}
+.door-right{right:0;transform-origin:right center}
+.lantern-bottom{position:absolute;top:204px;left:50%;transform:translateX(-50%);width:110px;height:24px;background:linear-gradient(90deg,#176044,#f1d17c,#17345b,#f1d17c,#176044);clip-path:polygon(12% 0,88% 0,100% 70%,50% 100%,0 70%)}
+.lantern-tassel{position:absolute;top:227px;left:50%;height:29px;border-left:2px solid #9a681a}
+.lantern-tassel:after{content:"◆";position:absolute;top:22px;left:-6px;color:#a87822;font-size:12px}
+#intro.opening .door-left{transform:perspective(250px) rotateY(-105deg)}
+#intro.opening .door-right{transform:perspective(250px) rotateY(105deg)}
+#intro.opening .lantern-window{box-shadow:0 0 45px 18px #fff1ae,0 0 100px 45px #f6d37b}
+#intro.opening .welcome-lantern{animation:lanternReveal 1.4s ease forwards}
+@keyframes lanternFloat{from{transform:rotate(-2deg) translateY(0)}to{transform:rotate(2deg) translateY(8px)}}
+@keyframes lanternReveal{0%{transform:scale(1)}55%{transform:scale(1.22)}100%{transform:scale(1.7);opacity:0}}
+.welcome-spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff5c9;box-shadow:0 0 15px 5px #fff0b0;animation:twinkle 2.4s infinite alternate}
+.ws1{left:13%;top:27%}.ws2{right:15%;top:24%;animation-delay:.7s}.ws3{left:20%;bottom:18%;animation-delay:1.2s}.ws4{right:19%;bottom:20%;animation-delay:.4s}
+@keyframes twinkle{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.5)}}
+.enter{
+ border:1px solid #8c5e19;border-radius:30px;padding:14px 38px;background:linear-gradient(#f7e6bd,#d5ad65);
+ color:#50340e;font:bold 14px Arial,sans-serif;letter-spacing:1px;cursor:pointer;
+ box-shadow:0 5px 15px #78501e44;transition:transform .2s,box-shadow .2s
+}
+.enter:active{transform:scale(.97)}
+header{position:sticky;top:0;z-index:20;background:#f4ead8ed;border-bottom:1px solid #b88a4377;backdrop-filter:blur(10px)}
+.nav{max-width:1100px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{color:#176044;font-size:14px;letter-spacing:.12em}
+nav{display:flex;gap:5px;overflow:auto}
+nav button{white-space:nowrap;border:1px solid transparent;background:none;color:#234a3b;padding:9px 11px;border-radius:20px;cursor:pointer}
+nav button.active,nav button:hover{border-color:#bd963d;color:#176044}
+main{max-width:1100px;margin:auto;padding:20px 15px 42px}
+.page{display:none;min-height:70vh;animation:fade .35s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{min-height:76vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;border:1px solid #b88a4377;border-radius:24px;padding:35px 18px;background:radial-gradient(circle at 50% 35%,#fff8e9,#e7d7b6 60%,#d5c097)}
+.hero:before,.hero:after{content:"۞";position:absolute;color:#a9792920;font-size:230px;line-height:1}
+.hero:before{top:-65px;left:-55px}.hero:after{bottom:-80px;right:-45px}
+.heroContent{position:relative;z-index:1}
+.crescent{font-size:76px;color:#b58a2d;text-shadow:0 0 18px #fff1c4}
+.eyebrow{font:12px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8a671f}
+h1{font-size:clamp(42px,9vw,78px);line-height:1.02;color:#176044;margin:12px 0}
+h2{font-size:clamp(29px,5vw,43px);color:#176044;margin:8px 0 18px}
+h3{color:#176044;margin-top:0}
+p{color:var(--muted);line-height:1.75;font-size:16px}
+.hero p{max-width:650px;margin:14px auto 22px}
+.btn{display:inline-block;border:1px solid #95651d;border-radius:28px;padding:12px 19px;background:linear-gradient(#f3dfb4,#d4ad68);color:#173d31;font-weight:bold;text-decoration:none;cursor:pointer;margin:4px}
+.btn.alt{background:transparent;color:#176044}
+.panel{background:linear-gradient(145deg,#fbf5e8,#eadcbd);border:1px solid #b88a4377;border-radius:22px;padding:clamp(19px,4vw,32px);margin:17px 0;box-shadow:0 8px 25px #75501a12}
+.center{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.tile{padding:19px;border:1px solid #b88a4366;border-radius:17px;background:#fffaf0aa}
+.tile .symbol{font-size:29px}
+.arabic{font-size:27px;line-height:1.9;color:#176044;direction:rtl;text-align:center}
+.muted{color:var(--muted)}
+.small{font:12px Arial,sans-serif;color:#766347;line-height:1.6}
+select,input{background:#fffaf0;color:#173d31;border:1px solid #b88a43;border-radius:11px;padding:11px;font-size:15px;max-width:100%}
+label{display:block;color:#176044;margin:10px 0 6px}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:center;padding:12px 9px;border-bottom:1px solid #b88a4344}
+th{color:#176044;font-size:13px}td{color:#655238;font-size:14px}
+.tableWrap{overflow-x:auto;border:1px solid #b88a4377;border-radius:15px;margin-top:15px}
+.today{background:#d8bd9144}
+.tag{display:inline-block;border:1px solid #b88a43;border-radius:20px;padding:4px 9px;color:#176044;font:11px Arial,sans-serif}
+footer{text-align:center;border-top:1px solid #b88a4377;padding:23px 12px;color:#176044;font:italic 13px Arial,sans-serif;letter-spacing:.04em}
+@media(max-width:620px){
+ .nav{align-items:flex-start;flex-direction:column}.nav nav{width:100%;padding-bottom:2px}
+ .hero{min-height:72vh}
+ .welcome-lantern{transform:scale(.9);margin-top:2px}
+ .urdu-welcome{padding-top:18px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="brand">☾ RAMADAN 1448 AH</div><nav aria-label="Main navigation">
-<button class="active" data-page="home">Home</button><button data-page="calendar">Calendar</button><button data-page="duas">Duas</button><button data-page="invitation">Invitation</button>
-</nav></div></header>
+
+<!-- Urdu Ramadan welcome screen: the website is revealed from inside the lantern -->
+<div id="intro">
+  <div class="welcome-spark ws1"></div>
+  <div class="welcome-spark ws2"></div>
+  <div class="welcome-spark ws3"></div>
+  <div class="welcome-spark ws4"></div>
+
+  <div class="urdu-welcome">
+    <div class="urdu-calligraphy" lang="ur" dir="rtl">رمضان مبارک</div>
+    <p class="urdu-line" lang="ur" dir="rtl">رحمتوں، برکتوں اور مغفرت کا مہینہ مبارک ہو</p>
+    <div class="welcome-lantern" aria-hidden="true">
+      <div class="lantern-wire"></div>
+      <div class="lantern-top"></div>
+      <div class="lantern-crown"></div>
+      <div class="lantern-window">
+        <div class="lantern-inner-glow"></div>
+        <div class="lantern-mini-moon">☾</div>
+        <div class="lantern-mini-text" lang="ur" dir="rtl">رمضان مبارک</div>
+        <div class="lantern-door door-left"></div>
+        <div class="lantern-door door-right"></div>
+      </div>
+      <div class="lantern-bottom"></div>
+      <div class="lantern-tassel"></div>
+    </div>
+    <p class="welcome-caption" lang="ur" dir="rtl">خوش آمدید</p>
+    <button class="enter" onclick="enterWebsite()">Click here</button>
+  </div>
+</div>
+
+<header><div class="nav">
+  <div class="brand">☾ RAMADAN 1448 AH</div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-page="home">Home</button>
+    <button data-page="calendar">Calendar</button>
+    <button data-page="duas">Duas</button>
+    <button data-page="invitation">Invitation</button>
+  </nav>
+</div></header>
+
 <main>
 <section class="page active" id="home">
-<div class="hero"><div class="heroContent"><div class="crescent">☾</div><div class="eyebrow">A month of mercy · blessings · forgiveness</div><h1>Ramadan<br>Mubarak</h1><p>May this blessed month bring peace to your heart, light to your home, and countless blessings to you and your family.</p><span class="tag">RAMADAN 1448 AH · 2027</span><p><button class="btn" onclick="showPage('calendar')">Explore Ramadan Calendar</button><button class="btn alt" onclick="shareSite()">Share wishes</button></p></div></div>
-<div class="panel center"><h2>Welcome, Ramadan</h2><p>Let us welcome this sacred month with gratitude, patience, kindness and prayer. May Allah accept our fasting, duas and good deeds. Ameen.</p></div>
-<div class="grid"><div class="tile"><div class="symbol">🌙</div><h3>30 Days of Blessings</h3><p>View the complete expected Ramadan calendar.</p></div><div class="tile"><div class="symbol">🕌</div><h3>Sehri & Iftar</h3><p>Estimated daily timings for Rawalpindi and Islamabad.</p></div><div class="tile"><div class="symbol">🤲</div><h3>Daily Duas</h3><p>Remember Allah through duas and reflection.</p></div></div>
+  <div class="hero"><div class="heroContent">
+    <div class="crescent">☾</div>
+    <div class="eyebrow">A month of mercy · blessings · forgiveness</div>
+    <h1>Ramadan<br>Mubarak</h1>
+    <p>May this blessed month bring peace to your heart, light to your home, and countless blessings to you and your family.</p>
+    <span class="tag">RAMADAN 1448 AH · 2027</span>
+    <p><button class="btn" onclick="showPage('calendar')">Explore Ramadan Calendar</button><button class="btn alt" onclick="shareSite()">Share wishes</button></p>
+  </div></div>
+  <div class="panel center"><h2>Welcome, Ramadan</h2><p>Let us welcome this sacred month with gratitude, patience, kindness and prayer. May Allah accept our fasting, duas and good deeds. Ameen.</p></div>
+  <div class="grid">
+    <div class="tile"><div class="symbol">🌙</div><h3>30 Days of Blessings</h3><p>View the complete expected Ramadan calendar.</p></div>
+    <div class="tile"><div class="symbol">🕌</div><h3>Sehri & Iftar</h3><p>Estimated daily timings for Rawalpindi and Islamabad.</p></div>
+    <div class="tile"><div class="symbol">🤲</div><h3>Daily Duas</h3><p>Remember Allah through duas and reflection.</p></div>
+  </div>
 </section>
+
 <section class="page" id="calendar">
-<div class="panel"><div class="eyebrow">Ramadan 1448 AH · Pakistan</div><h2>Ramadan Calendar 2027</h2><p>Choose your city to view the estimated Sehri ending and Iftar times for all 30 days.</p>
-<label for="city">Select city</label><select id="city" onchange="renderCalendar()"><option value="rawalpindi">Rawalpindi</option><option value="islamabad">Islamabad</option></select>
-<div class="small" style="margin-top:12px">Expected first fasting day used in this calendar: Monday, 8 February 2027. The actual start may shift by one day depending on the official moon-sighting announcement.</div>
-<div class="tableWrap"><table><thead><tr><th>Roza</th><th>Date</th><th>Day</th><th>Sehri ends</th><th>Iftar</th></tr></thead><tbody id="calendarRows"></tbody></table></div>
-<p class="small">Timings are astronomical estimates calculated for the selected city using Pakistan/Karachi-style calculation settings (Fajr 18°, sunset, Hanafi Asr setting not used for Iftar). They are not an official masjid timetable. Confirm with your local mosque or trusted Ramadan timetable before observing the fast.</p>
+ <div class="panel"><div class="eyebrow">Ramadan 1448 AH · Pakistan</div><h2>Ramadan Calendar 2027</h2>
+  <p>Choose your city to view the estimated Sehri ending and Iftar times for all 30 days.</p>
+  <label for="city">Select city</label>
+  <select id="city" onchange="renderCalendar()"><option value="rawalpindi">Rawalpindi</option><option value="islamabad">Islamabad</option></select>
+  <div class="small" style="margin-top:12px">Expected first fasting day used in this calendar: Monday, 8 February 2027. The actual start may shift by one day depending on the official moon-sighting announcement.</div>
+  <div class="tableWrap"><table><thead><tr><th>Roza</th><th>Date</th><th>Day</th><th>Sehri ends</th><th>Iftar</th></tr></thead><tbody id="calendarRows"></tbody></table></div>
+  <p class="small">Timings are astronomical estimates calculated for the selected city using Pakistan/Karachi-style calculation settings (Fajr 18°, sunset). They are not an official masjid timetable. Confirm with your local mosque or trusted Ramadan timetable before observing the fast.</p>
+ </div>
+</section>
+
+<section class="page" id="duas"><div class="panel center">
+ <div class="eyebrow">Prayer · gratitude · reflection</div><h2>Ramadan Duas</h2>
+ <div class="tile"><h3>Intention for fasting</h3><div class="arabic">وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ</div><p>Commonly recited wording for the intention to fast. The intention is made in the heart.</p></div>
+ <div class="tile" style="margin-top:14px"><h3>At the time of Iftar</h3><div class="arabic">اللَّهُمَّ إِنِّي لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَىٰ رِزْقِكَ أَفْطَرْتُ</div><p>O Allah, I fasted for You, believed in You, relied upon You, and break my fast with Your provision.</p></div>
+ <div class="tile" style="margin-top:14px"><h3>A beautiful Quranic dua</h3><div class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div><p>Our Lord, grant us good in this world and good in the Hereafter, and protect us from the punishment of the Fire. (Al-Baqarah 2:201)</p></div>
 </div></section>
-<section class="page" id="duas"><div class="panel center"><div class="eyebrow">Prayer · gratitude · reflection</div><h2>Ramadan Duas</h2>
-<div class="tile"><h3>Intention for fasting</h3><div class="arabic">وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ</div><p>Commonly recited wording for the intention to fast. The intention is made in the heart.</p></div>
-<div class="tile" style="margin-top:14px"><h3>At the time of Iftar</h3><div class="arabic">اللَّهُمَّ إِنِّي لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَىٰ رِزْقِكَ أَفْطَرْتُ</div><p>O Allah, I fasted for You, believed in You, relied upon You, and break my fast with Your provision.</p></div>
-<div class="tile" style="margin-top:14px"><h3>A beautiful Quranic dua</h3><div class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div><p>Our Lord, grant us good in this world and good in the Hereafter, and protect us from the punishment of the Fire. (Al-Baqarah 2:201)</p></div></div></section>
-<section class="page" id="invitation"><div class="panel center"><div class="crescent">☾</div><div class="eyebrow">A heartfelt greeting for everyone</div><h2>You're invited to welcome Ramadan</h2><p>Assalamu Alaikum! As the blessed month of Ramadan approaches, may Allah fill your home with noor, your heart with peace, and your life with barakah. Remember us in your duas. Ramadan Mubarak to you and your family!</p><button class="btn" onclick="shareSite()">Share on WhatsApp</button><button class="btn alt" onclick="copyGreeting()">Copy greeting</button><p id="copyStatus" class="small" aria-live="polite"></p></div></section>
+
+<section class="page" id="invitation"><div class="panel center">
+ <div class="crescent">☾</div><div class="eyebrow">A heartfelt greeting for everyone</div><h2>You're invited to welcome Ramadan</h2>
+ <p>Assalamu Alaikum! As the blessed month of Ramadan approaches, may Allah fill your home with noor, your heart with peace, and your life with barakah. Remember us in your duas. Ramadan Mubarak to you and your family!</p>
+ <button class="btn" onclick="shareSite()">Share on WhatsApp</button><button class="btn alt" onclick="copyGreeting()">Copy greeting</button>
+ <p id="copyStatus" class="small" aria-live="polite"></p>
+</div></section>
 </main>
-<footer>Designed by Ghulam Mujtaba Mughal</footer>
+
+<footer><i>Designed by Mr. Ghulam Mujtaba Mughal</i></footer>
+
 <script>
+function enterWebsite(){
+ const cover=document.getElementById("intro");
+ if(cover.classList.contains("opening")) return;
+ cover.classList.add("opening");
+ window.setTimeout(()=>{
+   cover.classList.add("hide");
+   window.scrollTo({top:0,behavior:"smooth"});
+ },1250);
+}
 const cities={
  rawalpindi:{name:"Rawalpindi",lat:33.5651,lon:73.0169},
  islamabad:{name:"Islamabad",lat:33.6844,lon:73.0479}
@@ -59,12 +222,11 @@ const startDate=new Date(Date.UTC(2027,1,8));
 function d2r(x){return x*Math.PI/180}
 function clock(mins){mins=((Math.round(mins)%1440)+1440)%1440;let h=Math.floor(mins/60),m=mins%60;return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")}
 function sunTimes(date,lat,lon){
- const y=date.getUTCFullYear(),month=date.getUTCMonth(),day=date.getUTCDate();
- const start=new Date(Date.UTC(y,0,0)),doy=Math.floor((date-start)/86400000);
+ const y=date.getUTCFullYear(),start=new Date(Date.UTC(y,0,0)),doy=Math.floor((date-start)/86400000);
  const gamma=2*Math.PI/365*(doy-1);
  const eq=229.18*(0.000075+0.001868*Math.cos(gamma)-0.032077*Math.sin(gamma)-0.014615*Math.cos(2*gamma)-0.040849*Math.sin(2*gamma));
  const decl=0.006918-0.399912*Math.cos(gamma)+0.070257*Math.sin(gamma)-0.006758*Math.cos(2*gamma)+0.000907*Math.sin(2*gamma)-0.002697*Math.cos(3*gamma)+0.00148*Math.sin(3*gamma);
- const solarNoon=720-4*lon-eq+300; // Pakistan Standard Time, UTC+5
+ const solarNoon=720-4*lon-eq+300;
  function angleForAltitude(alt){const c=(Math.sin(d2r(alt))-Math.sin(d2r(lat))*Math.sin(decl))/(Math.cos(d2r(lat))*Math.cos(decl));return Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI}
  const fajrAngle=angleForAltitude(-18),sunsetAngle=angleForAltitude(-0.833);
  return {sehri:clock(solarNoon-4*fajrAngle),iftar:clock(solarNoon+4*sunsetAngle)};
@@ -75,7 +237,11 @@ function renderCalendar(){
  const city=cities[document.getElementById("city").value],tbody=document.getElementById("calendarRows");tbody.innerHTML="";
  for(let i=0;i<30;i++){let date=new Date(startDate.getTime()+i*86400000),t=sunTimes(date,city.lat,city.lon),tr=document.createElement("tr");if(i===0)tr.className="today";tr.innerHTML=`<td>${i+1}</td><td>${fmtDate(date)}</td><td>${fmtDay(date)}</td><td>${t.sehri}</td><td>${t.iftar}</td>`;tbody.appendChild(tr)}
 }
-function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="calendar")renderCalendar()}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ window.scrollTo({top:0,behavior:"smooth"});if(id==="calendar")renderCalendar();
+}
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 function shareSite(){let msg="Ramadan Mubarak 1448 AH! May Allah bless you and your family with peace and barakah. Visit my Ramadan website: "+location.href;window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank")}
 function copyGreeting(){let msg="Assalamu Alaikum! Ramadan Mubarak 1448 AH. May Allah fill your home with noor, your heart with peace, and your life with barakah. Remember us in your duas.";if(navigator.clipboard){navigator.clipboard.writeText(msg).then(()=>document.getElementById("copyStatus").textContent="Greeting copied!")}else{document.getElementById("copyStatus").textContent=msg}}
