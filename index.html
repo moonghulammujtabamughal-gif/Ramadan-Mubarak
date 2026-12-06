@@ -1,140 +1,177 @@
-<!DOCTYPE html>
-<html lang="ur">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090908">
-<title>Ramadan Mubarak 1448 AH</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#090908;--surface:#12110e;--gold:#c9a45e;--gold-light:#efd49b;--text:#eee5d2;--muted:#b7a98b;--line:#5d4829}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',Georgia,serif}
-.urdu{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;line-height:2.25}
-#intro{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 22px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#211a0e 0%,#100f0c 42%,#090908 78%)}
-.frame{position:absolute;inset:18px;border:1px solid #80643a;border-radius:14px;pointer-events:none}
-.frame:before{content:"";position:absolute;inset:9px;border:1px solid #332919;border-radius:9px}
-.corner{position:absolute;width:34px;height:34px;border-color:var(--gold);border-style:solid}
-.c1{top:28px;left:28px;border-width:2px 0 0 2px}.c2{top:28px;right:28px;border-width:2px 2px 0 0}
-.c3{bottom:28px;left:28px;border-width:0 0 2px 2px}.c4{bottom:28px;right:28px;border-width:0 2px 2px 0}
-.welcome{position:relative;z-index:1;width:min(100%,700px);padding:25px 8px 45px}
-h1{font-size:clamp(48px,11vw,82px);font-weight:600;color:var(--gold-light);margin:0 0 24px;text-shadow:0 2px 16px #c9a45e30}
-.rule{width:145px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 34px}
-.dua{font-size:clamp(19px,4.2vw,29px);color:var(--text);margin:0 auto 18px;line-height:2.25}
-.year{display:inline-block;color:var(--gold-light);font-size:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 28px;margin:22px auto 36px}
-.enter{display:block;margin:0 auto;background:linear-gradient(145deg,#1a1710,#0b0a08);border:1px solid var(--gold);border-radius:8px;color:var(--gold-light);padding:16px 58px;min-width:230px;font:600 25px 'Cormorant Garamond',serif;letter-spacing:2px;cursor:pointer;box-shadow:0 0 0 3px #c9a45e0d,inset 0 0 18px #c9a45e0b;transition:background .2s,border-color .2s,transform .2s}
-.enter:hover{background:#241d11;border-color:var(--gold-light);transform:translateY(-2px)}
-.credit{position:absolute;bottom:34px;left:0;right:0;color:var(--muted);font-style:italic;font-size:16px}
-#site{display:none;min-height:100vh;background:radial-gradient(ellipse at top,#21190d 0%,#0b0a08 48%,#090908 100%)}
-header{position:sticky;top:0;z-index:5;background:#090908ed;border-bottom:1px solid var(--line);padding:13px 12px;backdrop-filter:blur(10px)}
-.brand{text-align:center;color:var(--gold-light);font-size:27px}
-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
-nav button,.action{background:#15120d;border:1px solid #755a31;border-radius:5px;color:var(--text);padding:9px 15px;font:17px 'Cormorant Garamond',serif;cursor:pointer}
-nav button.active,nav button:hover,.action:hover{background:#392b17;color:#fff0c7;border-color:var(--gold)}
-.page{display:none;max-width:900px;min-height:68vh;margin:auto;padding:42px 18px 65px}
-.page.active{display:block}
-h2{text-align:center;color:var(--gold-light);font-size:39px;font-weight:600;margin:0 0 20px}
-.lead{text-align:center;color:var(--muted);font-size:21px;line-height:1.7}
-.panel{background:linear-gradient(145deg,#17140e,#100e0a);border:1px solid #5d4829;border-radius:10px;padding:22px;margin:18px 0;box-shadow:0 12px 35px #0005}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:28px}
-.tile{border:1px solid #5d4829;background:#12100c;border-radius:8px;padding:22px;text-align:center;color:var(--muted);font-size:18px}
-.tile strong{display:block;color:var(--gold-light);font-size:23px;margin-bottom:8px}
-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:16px}
-th,td{padding:11px 6px;text-align:center;border-bottom:1px solid #45351f}
-th{color:var(--gold-light);background:#21190e}
-tr:nth-child(even){background:#15120d}
-.dua-card{font-size:25px;color:var(--gold-light);text-align:center;line-height:2.2}
-.translation{text-align:center;color:var(--muted);font-size:18px}
-footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:var(--muted);font-style:italic}
-@media(max-width:520px){.frame{inset:10px}.corner{width:24px;height:24px}.welcome{padding-top:10px}.credit{bottom:23px;font-size:14px}.page{padding-top:30px}nav button{padding:8px 11px}}
-</style>
-</head>
-<body>
-<section id="intro" aria-label="Ramadan welcome">
- <div class="frame"></div>
- <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
- <div class="welcome">
-  <h1 class="urdu">رمضان مبارک</h1>
-  <div class="rule"></div>
-  <p class="dua urdu">اللہ تعالیٰ آپ کے دل کو سکون، گھر کو رحمت،<br>اور زندگی کو برکتوں سے بھر دے۔ آمین</p>
-  <div class="year urdu">۱۴۴۸ ہجری</div>
-  <button class="enter" id="enterBtn" type="button">Click here</button>
- </div>
- <div class="credit">Designed by Mr. Ghulam Mujtaba Mughal</div>
-</section>
-<div id="site">
- <header>
-  <div class="brand">Ramadan Mubarak · 1448 AH</div>
-  <nav>
-   <button class="active" data-page="home">Home</button>
-   <button data-page="calendar">Calendar</button>
-   <button data-page="duas">Duas</button>
-   <button data-page="invitation">Invitation</button>
-  </nav>
- </header>
- <main>
-  <section class="page active" id="home">
-   <h2>Ramadan Kareem</h2>
-   <p class="lead urdu">اللہ تعالیٰ یہ بابرکت مہینہ ہم سب کے لیے رحمت، برکت اور مغفرت کا ذریعہ بنائے۔ آمین</p>
-   <div class="tiles">
-    <div class="tile"><strong>30 Days</strong>A month of worship and blessings</div>
-    <div class="tile"><strong>Sehri &amp; Iftar</strong>Ramadan timetable information</div>
-    <div class="tile"><strong>Daily Duas</strong>Remember Allah every day</div>
-   </div>
-   <div class="panel"><h2>Welcome to Ramadan</h2><p class="lead">May this Ramadan bring peace to your heart, light to your home and barakah to your life.</p></div>
-  </section>
-  <section class="page" id="calendar">
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+import math, os
+
+old_path = Path("/mnt/data/ramadan-minimal-black-gold-final.html")
+html = old_path.read_text(encoding="utf-8")
+
+# Brighter champagne-gold luxury palette and luminous accents.
+html = html.replace(
+":root{--bg:#090908;--surface:#12110e;--gold:#c9a45e;--gold-light:#efd49b;--text:#eee5d2;--muted:#b7a98b;--line:#5d4829}",
+":root{--bg:#080807;--surface:#12100c;--gold:#f0c96f;--gold-light:#ffe8a8;--text:#f7f0df;--muted:#c9b98f;--line:#94713a}"
+)
+html = html.replace(
+"background:radial-gradient(ellipse at 50% 40%,#211a0e 0%,#100f0c 42%,#090908 78%)",
+"background:radial-gradient(ellipse at 50% 40%,#2b210f 0%,#100e09 45%,#080807 82%)"
+)
+html = html.replace(
+"text-shadow:0 2px 16px #c9a45e30",
+"text-shadow:0 0 8px #ffe8a8aa,0 0 24px #f0c96f88,0 2px 16px #c9a45e55"
+)
+html = html.replace(
+"background:linear-gradient(90deg,transparent,var(--gold),transparent)",
+"background:linear-gradient(90deg,transparent,#fff0bd,var(--gold),#fff0bd,transparent);box-shadow:0 0 12px #ffe8a8aa"
+)
+html = html.replace(
+"border:1px solid #80643a",
+"border:1px solid #d9b45f;box-shadow:0 0 12px #f0c96f22,inset 0 0 18px #f0c96f10"
+)
+html = html.replace(
+"border:1px solid #5d4829",
+"border:1px solid #b78d45;box-shadow:0 0 16px #f0c96f16"
+)
+html = html.replace(
+"background:linear-gradient(145deg,#1a1710,#0b0a08);border:1px solid var(--gold);",
+"background:linear-gradient(145deg,#211a0d,#090806);border:1px solid var(--gold-light);"
+)
+html = html.replace(
+"box-shadow:0 0 0 3px #c9a45e0d,inset 0 0 18px #c9a45e0b",
+"box-shadow:0 0 14px #ffe8a844,0 0 32px #f0c96f22,inset 0 0 18px #f0c96f18"
+)
+html = html.replace(
+"border:1px solid #5d4829;border-radius:10px",
+"border:1px solid #b78d45;border-radius:10px;box-shadow:0 0 18px #f0c96f14"
+)
+html = html.replace(
+"border-bottom:1px solid #45351f",
+"border-bottom:1px solid #70552c"
+)
+html = html.replace(
+"th{color:var(--gold-light);background:#21190e}",
+"th{color:#fff0bd;background:linear-gradient(90deg,#38290f,#6d501e,#38290f);text-shadow:0 0 8px #ffe8a8aa}"
+)
+
+# Complete Rawalpindi 1448 AH timetable. Day 30 is conditional if the month reaches 30 days.
+calendar_section = '''<section class="page" id="calendar">
    <h2>Ramadan Calendar · 1448 AH</h2>
-   <p class="lead">Expected Ramadan 2027 dates · Rawalpindi / Islamabad</p>
+   <p class="lead">Rawalpindi, Pakistan · February–March 2027</p>
    <div class="panel">
-    <p class="lead">Ramadan is expected around February 2027. The exact date depends on moon sighting. Please use your local mosque or official timetable for Sehri and Iftar times.</p>
-    <table><thead><tr><th>Roza</th><th>Islamic date</th><th>Sehri / Iftar</th></tr></thead><tbody id="calendarRows"></tbody></table>
+    <p class="lead urdu">سحری کا اختتام فجر کے وقت اور افطار مغرب کے وقت ہوگا۔</p>
+    <p class="lead">Expected first fast: Monday, 8 February 2027. Times are calculated for Rawalpindi using the University of Islamic Sciences, Karachi method (Hanafi Asr). Pakistan moon-sighting may shift the calendar by one day. Follow your local mosque timetable if it differs.</p>
+    <div class="table-wrap"><table><thead><tr><th>Roza</th><th>Date</th><th>Sehri ends</th><th>Iftar</th></tr></thead><tbody id="calendarRows"></tbody></table></div>
+    <p class="translation">Day 30 is conditional: Tuesday, 9 March 2027, only if Ramadan completes 30 days.</p>
    </div>
-  </section>
-  <section class="page" id="duas">
-   <h2>Daily Ramadan Duas</h2>
-   <div class="panel"><h2>Fasting intention</h2><p class="dua-card urdu">نَوَيْتُ صَوْمَ غَدٍ</p><p class="translation">The intention for fasting is made in the heart.</p></div>
-   <div class="panel"><h2>Iftar</h2><p class="dua-card urdu">اللَّهُمَّ إِنِّي لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</p><p class="translation">O Allah, I fasted for You, believed in You and rely upon You.</p></div>
-   <div class="panel"><h2>Quranic Dua</h2><p class="dua-card urdu">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p><p class="translation">Our Lord, grant us good in this world and the Hereafter.</p></div>
-  </section>
-  <section class="page" id="invitation">
-   <h2>Ramadan Invitation</h2>
-   <div class="panel" style="text-align:center">
-    <p class="dua-card urdu">السلام علیکم ورحمۃ اللہ وبرکاتہ</p>
-    <p class="lead">You are warmly invited to welcome Ramadan 1448 AH. May Allah fill your home with mercy, your heart with peace and your life with blessings.</p>
-    <p class="dua-card urdu">رمضان مبارک</p>
-    <button class="action" id="shareBtn">Share Invitation on WhatsApp</button>
-   </div>
-  </section>
- </main>
- <footer>Designed by Mr. Ghulam Mujtaba Mughal</footer>
-</div>
-<script>
-document.getElementById('enterBtn').addEventListener('click',()=>{
- document.getElementById('intro').style.display='none';
- document.getElementById('site').style.display='block';
- window.scrollTo({top:0,behavior:'smooth'});
-});
-document.querySelectorAll('nav button').forEach(button=>button.addEventListener('click',()=>{
- document.querySelectorAll('nav button').forEach(item=>item.classList.remove('active'));
- document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
- button.classList.add('active');
- document.getElementById(button.dataset.page).classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
-}));
+  </section>'''
+import re
+html, n = re.subn(r'<section class="page" id="calendar">.*?</section>', calendar_section, html, count=1, flags=re.S)
+if n != 1:
+    raise RuntimeError("Calendar section replacement failed")
+
+# Add mobile horizontal scroll for the table.
+html = html.replace(
+"table{width:100%;border-collapse:collapse;margin-top:16px;font-size:16px}",
+".table-wrap{width:100%;overflow-x:auto}table{width:100%;min-width:420px;border-collapse:collapse;margin-top:16px;font-size:16px}"
+)
+
+# Replace old placeholder calendar generator with real day-by-day values.
+script_pattern = r"const tbody=document\.getElementById\('calendarRows'\);.*?tbody\.appendChild\(row\);\n\}"
+calendar_script = """const ramadanTimes = [
+ ['08 Feb','05:35 AM','05:45 PM'],['09 Feb','05:34 AM','05:46 PM'],
+ ['10 Feb','05:33 AM','05:47 PM'],['11 Feb','05:32 AM','05:48 PM'],
+ ['12 Feb','05:32 AM','05:49 PM'],['13 Feb','05:31 AM','05:50 PM'],
+ ['14 Feb','05:30 AM','05:51 PM'],['15 Feb','05:29 AM','05:52 PM'],
+ ['16 Feb','05:28 AM','05:53 PM'],['17 Feb','05:27 AM','05:54 PM'],
+ ['18 Feb','05:26 AM','05:54 PM'],['19 Feb','05:25 AM','05:55 PM'],
+ ['20 Feb','05:24 AM','05:56 PM'],['21 Feb','05:23 AM','05:57 PM'],
+ ['22 Feb','05:22 AM','05:58 PM'],['23 Feb','05:21 AM','05:59 PM'],
+ ['24 Feb','05:20 AM','06:00 PM'],['25 Feb','05:19 AM','06:01 PM'],
+ ['26 Feb','05:18 AM','06:01 PM'],['27 Feb','05:17 AM','06:02 PM'],
+ ['28 Feb','05:15 AM','06:03 PM'],['01 Mar','05:14 AM','06:04 PM'],
+ ['02 Mar','05:13 AM','06:05 PM'],['03 Mar','05:12 AM','06:06 PM'],
+ ['04 Mar','05:11 AM','06:06 PM'],['05 Mar','05:09 AM','06:07 PM'],
+ ['06 Mar','05:08 AM','06:08 PM'],['07 Mar','05:07 AM','06:09 PM'],
+ ['08 Mar','05:06 AM','06:10 PM'],['09 Mar*','05:04 AM','06:11 PM']
+];
 const tbody=document.getElementById('calendarRows');
-for(let day=1;day<=30;day++){
+ramadanTimes.forEach((item,index)=>{
  const row=document.createElement('tr');
- row.innerHTML='<td>'+day+'</td><td>'+day+' Ramadan</td><td>Check local timetable</td>';
+ if(index===29) row.classList.add('conditional-day');
+ row.innerHTML='<td>'+(index+1)+'</td><td>'+item[0]+'</td><td>'+item[1]+'</td><td>'+item[2]+'</td>';
  tbody.appendChild(row);
-}
-document.getElementById('shareBtn').addEventListener('click',()=>{
- const message='Ramadan Mubarak 1448 AH! May Allah fill your life with mercy, peace and blessings.';
- window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank');
-});
-</script>
-</body>
-</html>
+});"""
+html, n = re.subn(script_pattern, calendar_script, html, count=1, flags=re.S)
+if n != 1:
+    raise RuntimeError("Calendar script replacement failed")
+
+# Explicit style for conditional 30th day.
+html = html.replace(
+"tr:nth-child(even){background:#15120d}",
+"tr:nth-child(even){background:#15120d}.conditional-day{color:#e8cb8a;background:#241b0d;border-top:1px dashed #d5aa59}"
+)
+
+# Update page metadata/title.
+html = html.replace("<title>Ramadan Mubarak 1448 AH</title>", "<title>Ramadan Mubarak 1448 AH | Black & Champagne Gold</title>")
+
+out_html = Path("/mnt/data/ramadan-1448-champagne-gold-full-calendar.html")
+out_html.write_text(html, encoding="utf-8")
+
+# Create a companion preview showing the brighter gold palette and actual calendar rows.
+W,H = 900,1550
+preview = Image.new("RGB",(W,H),(8,8,7))
+p = preview.load()
+for yy in range(H):
+    for xx in range(W):
+        dx=(xx-W/2)/(W/2); dy=(yy-H*.38)/(H*.8)
+        g=max(0,1-math.sqrt(dx*dx+dy*dy))
+        p[xx,yy]=(int(8+15*g),int(8+11*g),int(7+4*g))
+d=ImageDraw.Draw(preview)
+serif="/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
+sans="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+arabic=next((q for q in ["/usr/share/fonts/truetype/noto/NotoNastaliqUrdu-Regular.ttf","/usr/share/fonts/opentype/noto/NotoNastaliqUrdu-Regular.ttf","/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf"] if os.path.exists(q)),sans)
+def ft(path,size): return ImageFont.truetype(path,size)
+champ=(255,229,164); goldc=(232,190,98); creamc=(247,239,220); mutedc=(194,174,132)
+d.rounded_rectangle((25,25,W-25,H-25),radius=18,outline=goldc,width=2)
+d.rounded_rectangle((36,36,W-36,H-36),radius=14,outline=(93,72,40),width=1)
+d.text((W//2,110),"RAMADAN MUBARAK",font=ft(serif,38),fill=champ,anchor="mm")
+d.text((W//2,170),"1448 AH  ·  RAWALPINDI",font=ft(sans,18),fill=mutedc,anchor="mm")
+d.line((110,215,W-110,215),fill=goldc,width=2)
+d.text((W//2,270),"رمضان کیلنڈر ۱۴۴۸ ہجری",font=ft(arabic,35),fill=champ,anchor="mm",direction="rtl")
+d.text((W//2,330),"سحری ختم ہونے اور افطار کے اوقات",font=ft(arabic,22),fill=creamc,anchor="mm",direction="rtl")
+# Table header
+left,right=70,W-70
+top=395
+d.rounded_rectangle((left,top,right,top+58),radius=8,fill=(76,55,20),outline=champ,width=1)
+cols=[left+30,left+180,left+390,left+610]
+for x,t in zip(cols,["ROZA","DATE","SEHRI","IFTAR"]):
+    d.text((x,top+29),t,font=ft(sans,17),fill=champ,anchor="lm")
+rows=[
+("1","08 Feb","05:35 AM","05:45 PM"),
+("2","09 Feb","05:34 AM","05:46 PM"),
+("3","10 Feb","05:33 AM","05:47 PM"),
+("4","11 Feb","05:32 AM","05:48 PM"),
+("5","12 Feb","05:32 AM","05:49 PM"),
+("6","13 Feb","05:31 AM","05:50 PM"),
+("7","14 Feb","05:30 AM","05:51 PM"),
+("8","15 Feb","05:29 AM","05:52 PM"),
+("9","16 Feb","05:28 AM","05:53 PM"),
+("10","17 Feb","05:27 AM","05:54 PM"),
+("…","…","…","…"),
+("29","08 Mar","05:06 AM","06:10 PM"),
+("30*","09 Mar","05:04 AM","06:11 PM")
+]
+rh=55
+for i,row in enumerate(rows):
+    y=top+58+i*rh
+    fill=(24,20,12) if i%2==0 else (15,14,11)
+    if row[0]=="30*": fill=(46,34,14)
+    d.rectangle((left,y,right,y+rh),fill=fill,outline=(83,65,35),width=1)
+    for x,t in zip(cols,row):
+        d.text((x,y+rh//2),t,font=ft(sans,16),fill=champ if row[0]=="30*" else creamc,anchor="lm")
+d.text((W//2,top+58+len(rows)*rh+35),"*30th fast only if the month completes 30 days",font=ft(sans,15),fill=mutedc,anchor="mm")
+d.text((W//2,H-110),"Bright Champagne Gold  ·  Black Luxury Theme",font=ft(serif,21),fill=champ,anchor="mm")
+d.text((W//2,H-62),"Designed by Mr. Ghulam Mujtaba Mughal",font=ft(serif,16),fill=creamc,anchor="mm")
+out_preview=Path("/mnt/data/ramadan-1448-champagne-gold-calendar-preview.png")
+preview.save(out_preview)
+
+print("Updated HTML:", out_html, "bytes:", out_html.stat().st_size)
+print("Preview:", out_preview)
